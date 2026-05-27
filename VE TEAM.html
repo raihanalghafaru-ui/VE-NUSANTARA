@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VE NUSANTARA | TAWURAN NUSANTARA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#02103b',
+                        secondary: '#05184a',
+                        dark: '#000000',
+                        panel: '#050508',
+                        neon: '#0077ff',
+                        merah: '#8b0000',
+                        hijau: '#00882b',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-keras': '0 0 15px rgba(0, 119, 255, 0.6), 0 0 30px rgba(2, 16, 59, 0.5) inset',
+                        'merah-nyala': '0 0 15px rgba(139, 0, 0, 0.6), 0 0 30px rgba(50, 0, 0, 0.4) inset',
+                        'hijau-nyala': '0 0 15px rgba(0, 136, 43, 0.6), 0 0 30px rgba(0, 50, 10, 0.4) inset',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .transisi {
+                @apply transition-all duration-200 ease-out;
+            }
+            .text-grad {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-neon to-white;
+            }
+            .nyala-teks {
+                @apply [text-shadow:0_0_6px_rgba(0,119,255,0.8),0_0_10px_rgba(0,119,255,0.4)];
+            }
+            .nyala-hijau {
+                @apply [text-shadow:0_0_6px_rgba(0,136,43,0.8),0_0_10px_rgba(0,136,43,0.4)];
+            }
+            .garis-pindai {
+                background: linear-gradient(180deg, transparent 0%, rgba(0, 119, 255, 0.07) 50%, transparent 100%);
+                animation: pindai 2.5s linear infinite;
+            }
+            @keyframes pindai {
+                0% { transform: translateY(-100%); }
+                100% { transform: translateY(100%); }
+            }
+            .modal-bg {
+                background: rgba(0, 0, 0, 0.85);
+                backdrop-filter: blur(8px);
+            }
+            .input-file-hidden {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen font-inter overflow-x-hidden relative">
+    <div class="fixed inset-0 z-0 bg-black"></div>
+    <div class="fixed inset-0 z-0 opacity-10" style="background-image: linear-gradient(#0a1a40 1px, transparent 1px), linear-gradient(90deg, #0a1a40 1px, transparent 1px); background-size:20px 20px;"></div>
+    <div class="garis-pindai fixed inset-0 z-0 pointer-events-none"></div>
+
+    <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-neon/40 px-6 py-3 shadow-neon-keras">
+        <div class="container mx-auto">
+            <div class="text-center mb-2">
+                <p class="text-neon/70 text-sm font-orbitron tracking-wider">👑 PENDIRI : <span class="text-white font-bold nyala-teks">RAPOY</span></p>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="relative">
+                    <button id="tombolMenu" class="text-neon text-3xl hover:text-white transisi transform hover:scale-110 focus:outline-none">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+                    <div id="menuTurun" class="hidden absolute left-0 top-full mt-3 w-56 bg-panel/98 backdrop-blur-lg border-2 border-neon/50 rounded-sm shadow-2xl overflow-hidden">
+                        <a href="#home" class="block px-5 py-4 hover:bg-primary/60 text-white font-orbitron font-bold text-lg transisi border-b border-neon/20"><i class="fa-solid fa-house mr-3"></i> HOME</a>
+                        <a href="#pengumuman" class="block px-5 py-4 hover:bg-primary/60 text-white font-orbitron font-bold text-lg transisi border-b border-neon/20"><i class="fa-solid fa-bullhorn mr-3"></i> PENGUMUMAN</a>
+                        <a href="#jadwal" class="block px-5 py-4 hover:bg-primary/60 text-white font-orbitron font-bold text-lg transisi border-b border-neon/20"><i class="fa-solid fa-calendar-days mr-3"></i> JADWAL WAR</a>
+                        <a href="#" onclick="mintaSandi()" class="block px-5 py-4 hover:bg-primary/60 text-white font-orbitron font-bold text-lg transisi"><i class="fa-solid fa-user-shield mr-3"></i> ADMIN</a>
+                    </div>
+                </div>
+                <h1 class="text-[2.2rem] md:text-[2.8rem] font-black font-orbitron text-grad tracking-wider nyala-teks">VE</h1>
+                <img src="https://cdn.phototourl.com/free/2026-05-27-f257189e-d1b8-44c9-a258-43ede341006e.jpg" 
+                     alt="Logo VE" class="w-10 h-10 rounded-full object-cover border-2 border-neon shadow-neon-keras">
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16 pt-4">
+            <h2 class="text-[clamp(1.8rem,5vw,3.5rem)] font-black font-orbitron leading-tight tracking-widest text-grad nyala-teks">VE NUSANTARA</h2>
+            <p class="text-neon/90 text-base md:text-lg mt-2 font-mono font-semibold">SISTEM • TAWURAN NUSANTARA • ROBLOX</p>
+            <div class="w-48 h-1 bg-gradient-to-r from-transparent via-neon to-transparent mx-auto mt-4 shadow-neon-keras"></div>
+        </div>
+
+        <section id="home" class="max-w-4xl mx-auto mb-20">
+            <div class="bg-panel/95 backdrop-blur-xl p-8 md:p-12 border-2 border-neon/40 rounded-sm shadow-neon-keras text-center transform hover:scale-[1.01] transisi">
+                <h3 class="text-[1.2rem] md:text-[1.7rem] font-black text-white font-orbitron leading-relaxed tracking-wide">
+                    AYO JOIN TEAM VE
+                </h3>
+                <p class="text-neon/80 text-sm md:text-base mt-2 italic">Team ini tidak saling merendahkan member. team ini juga kuat hebat dan keren.</p>
+                <img src="https://cdn.phototourl.com/free/2026-05-27-f257189e-d1b8-44c9-a258-43ede341006e.jpg" 
+                     alt="Logo VE Nusantara" class="w-32 h-32 object-cover mx-auto mt-6 border-3 border-neon/50 rounded-sm shadow-neon-keras">
+            </div>
+        </section>
+
+        <section id="pengumuman" class="max-w-4xl mx-auto mb-24">
+            <div class="text-center mb-6">
+                <h3 class="text-[1.8rem] font-black font-orbitron text-yellow-500 nyala-teks">PENGUMUMAN</h3>
+                <p class="text-gray-400 text-sm">Informasi resmi dari VE</p>
+            </div>
+            <div id="daftarPengumuman" class="space-y-4">
+                <div class="text-center text-gray-500 italic">Memuat pengumuman...</div>
+            </div>
+        </section>
+
+        <section id="jadwal" class="max-w-4xl mx-auto mb-24">
+            <div class="text-center mb-8">
+                <h3 class="text-[2rem] font-black font-orbitron text-green-500 nyala-hijau">JADWAL WAR</h3>
+                <p class="text-gray-400 text-sm">Jadwal & Informasi Pertempuran</p>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-green-600 to-transparent mx-auto mt-2 shadow-hijau-nyala"></div>
+            </div>
+            <div id="tampilanJadwal" class="space-y-6">
+                <div class="text-center text-gray-500 italic">Belum ada jadwal diunggah.</div>
+            </div>
+        </section>
+
+        <section id="admin" class="hidden max-w-4xl mx-auto bg-panel/95 backdrop-blur-xl border-2 border-neon/40 p-6 md:p-10 mb-16 shadow-neon-keras">
+            <div class="text-center mb-8">
+                <h2 class="text-[2rem] font-black font-orbitron text-grad">AREA ADMIN • KELOLA DATA</h2>
+                <p class="text-green-500 font-bold">✅ TAMBAH / HAPUS PENGUMUMAN & JADWAL</p>
+            </div>
+
+            <div class="mb-12 border-b border-neon/30 pb-8">
+                <h3 class="text-xl font-black font-orbitron text-yellow-500 mb-4 text-center"><i class="fa-solid fa-bullhorn mr-2"></i> MANAJEMEN PENGUMUMAN</h3>
+                <div class="grid grid-cols-1 gap-4 mb-6">
+                    <textarea id="isiPengumumanBaru" rows="3" placeholder="Tulis pengumuman baru..." class="p-3 bg-black/90 border-2 border-yellow-700/80 rounded-sm text-white"></textarea>
+                    <button onclick="tambahPengumuman()" class="bg-yellow-800/80 hover:bg-yellow-700 text-white font-bold py-3 rounded-sm transisi"><i class="fa-solid fa-plus mr-2"></i> TAMBAH PENGUMUMAN</button>
+                </div>
+                <div id="listPengumumanAdmin" class="space-y-2 mt-4">
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-black font-orbitron text-green-500 mb-4 text-center"><i class="fa-solid fa-calendar-plus mr-2"></i> TAMBAH JADWAL WAR</h3>
+                <div class="space-y-2 md:col-span-2">
+                    <label class="block text-neon text-sm font-bold font-orbitron">📸 UPLOAD FOTO / BANNER (Opsional, bisa dikosongkan)</label>
+                    <input type="file" id="fileFoto" accept="image/*" class="input-file-hidden" onchange="tampilkanGambar(this)">
+                    <button onclick="document.getElementById('fileFoto').click()" class="w-full p-3 bg-black/90 border-2 border-dashed border-neon/60 hover:border-neon rounded-sm text-white transisi text-left">
+                        <i class="fa-solid fa-upload mr-2 text-neon"></i> <span id="teksFile">Klik di sini pilih foto dari HP/Laptop (opsional)</span>
+                    </button>
+                    <div id="previewFoto" class="mt-3 hidden">
+                        <p class="text-xs text-gray-400 mb-1">Pratinjau:</p>
+                        <img id="gambarHasil" src="" class="w-20 h-20 object-cover rounded-sm border border-neon shadow-neon-keras">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-neon text-sm font-bold font-orbitron">🏷️ JUDUL / NAMA WAR</label>
+                    <input type="text" id="namaWar" placeholder="Contoh: WAR VS GRUP X" class="w-full p-3 bg-black/90 border-2 border-neon/40 rounded-sm text-white">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-neon text-sm font-bold font-orbitron">📅 TANGGAL & JAM</label>
+                    <input type="text" id="tanggalWar" placeholder="Contoh: Minggu, 28 Mei 2026 | 20.00 WIB" class="w-full p-3 bg-black/90 border-2 border-neon/40 rounded-sm text-white">
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-neon text-sm font-bold font-orbitron">📝 DESKRIPSI LENGKAP</label>
+                    <textarea id="infoWar" rows="3" placeholder="Lokasi, Aturan, Server, dll..." class="w-full p-3 bg-black/90 border-2 border-neon/40 rounded-sm text-white"></textarea>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-neon text-sm font-bold font-orbitron">🔗 LINK SERVER / JOIN</label>
+                    <input type="text" id="linkServer" placeholder="https://www.roblox.com/..." class="w-full p-3 bg-black/90 border-2 border-neon/40 rounded-sm text-white">
+                </div>
+                <div class="flex justify-center mt-6">
+                    <button onclick="simpanData()" class="w-full md:w-1/2 bg-gradient-to-r from-primary to-neon py-3 rounded-sm font-black text-lg transisi hover:scale-[1.02] shadow-neon-keras">
+                        <i class="fa-solid fa-check mr-2"></i> SIMPAN & TAMPILKAN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center mt-20 mb-6">
+            <p class="text-[clamp(1.8rem, 5vw, 2.8rem)] font-black font-orbitron tracking-widest text-grad nyala-teks">
+                VE DI ATAS, KACUNG DIAM AJA 🤭😛😜🤪
+            </p>
+        </div>
+    </div>
+
+    <div id="modalView" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+        <div class="bg-panel border-2 border-neon/50 rounded-sm shadow-neon-keras max-w-lg w-full p-6 md:p-8">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-xl font-black font-orbitron text-grad">DETAIL INFORMASI</h3>
+                <button onclick="tutupModal()" class="text-red-500 text-2xl">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="text-gray-200 text-sm"></div>
+            <div id="linkServerArea" class="mt-6 text-center hidden">
+                <a href="#" target="_blank" class="inline-block bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-6 rounded-sm transisi transform hover:scale-105">
+                    <i class="fa-solid fa-link mr-2"></i> JOIN / LIHAT SERVER
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gambarTerpilih = "";
+
+        function tampilkanGambar(input) {
+            if (input.files && input.files[0]) {
+                const pembaca = new FileReader();
+                pembaca.onload = function(e) {
+                    gambarTerpilih = e.target.result;
+                    document.getElementById('gambarHasil').src = gambarTerpilih;
+                    document.getElementById('previewFoto').classList.remove('hidden');
+                    document.getElementById('teksFile').innerText = "✅ Foto siap disimpan!";
+                }
+                pembaca.readAsDataURL(input.files[0]);
+            } else {
+                gambarTerpilih = "";
+                document.getElementById('previewFoto').classList.add('hidden');
+                document.getElementById('teksFile').innerText = "Klik di sini pilih foto dari HP/Laptop (opsional)";
+            }
+        }
+
+        const tombolMenu = document.getElementById('tombolMenu');
+        const menuTurun = document.getElementById('menuTurun');
+        tombolMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuTurun.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => menuTurun.classList.add('hidden'));
+
+        let dataPengumuman = JSON.parse(localStorage.getItem('dataPengumumanVE')) || [];
+        let dataJadwal = JSON.parse(localStorage.getItem('dataJadwalVE')) || [];
+
+        function simpanSemua() {
+            localStorage.setItem('dataPengumumanVE', JSON.stringify(dataPengumuman));
+            localStorage.setItem('dataJadwalVE', JSON.stringify(dataJadwal));
+            tampilkanPengumuman();
+            tampilkanJadwal();
+            if (document.getElementById('admin') && !document.getElementById('admin').classList.contains('hidden')) {
+                tampilkanListPengumumanAdmin();
+            }
+        }
+
+        function tampilkanPengumuman() {
+            const container = document.getElementById('daftarPengumuman');
+            if (!container) return;
+            if (dataPengumuman.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 italic">Belum ada pengumuman.</div>';
+                return;
+            }
+            let html = '';
+            [...dataPengumuman].reverse().forEach((item, idx) => {
+                html += `
+                    <div class="bg-yellow-950/30 border-2 border-yellow-700/60 rounded-sm p-5 shadow-neon-keras transform hover:scale-[1.01] transisi">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <p class="text-white text-base leading-relaxed">${escapeHtml(item.teks)}</p>
+                                <p class="text-yellow-600 text-xs mt-2">📅 ${item.waktu}</p>
+                            </div>
+                            <i class="fa-solid fa-bullhorn text-yellow-500 text-2xl ml-3"></i>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function tampilkanJadwal() {
+            const tempat = document.getElementById('tampilanJadwal');
+            if (!tempat) return;
+            if (dataJadwal.length === 0) {
+                tempat.innerHTML = `<div class="text-center text-gray-500 italic">Belum ada jadwal diunggah.</div>`;
+                return;
+            }
+            let html = '';
+            [...dataJadwal].reverse().forEach((item, idx) => {
+                const fotoSrc = item.foto && item.foto !== "" ? item.foto : 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"%3E%3Cpath stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /%3E%3C/svg%3E';
+                const hasServer = item.server && item.server.trim() !== "";
+                html += `
+                    <div class="bg-panel/90 border-2 border-green-700/50 rounded-sm p-4 md:p-6 shadow-hijau-nyala flex flex-col md:flex-row gap-4 items-start transisi hover:scale-[1.01]">
+                        <img src="${fotoSrc}" class="w-24 h-24 object-cover rounded-sm border border-green-600/50 shadow bg-gray-800" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22currentColor%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z%22 /%3E%3C/svg%3E'">
+                        <div class="flex-1">
+                            <h4 class="font-black text-white text-xl font-orbitron">${escapeHtml(item.nama)}</h4>
+                            <p class="text-green-400 font-bold mt-1"><i class="fa-solid fa-calendar-days"></i> ${escapeHtml(item.tgl)}</p>
+                            <p class="text-gray-300 text-sm mt-2 line-clamp-2">${escapeHtml(item.info)}</p>
+                            <p class="text-[10px] text-gray-500 mt-2">Diunggah: ${item.waktuSimpan}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                            <button onclick="bukaModal('${escapeHtml(item.nama)}', '${escapeHtml(item.info)}', '${escapeHtml(item.server)}')" class="bg-neon/20 hover:bg-neon/40 text-white px-4 py-2 rounded-sm font-bold text-sm">
+                                <i class="fa-solid fa-eye"></i> LIHAT DETAIL
+                            </button>
+                            ${hasServer ? `<button onclick="window.open('${escapeHtml(item.server)}', '_blank')" class="bg-green-700/70 hover:bg-green-600 text-white px-4 py-2 rounded-sm font-bold text-sm">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> JOIN SERVER
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            tempat.innerHTML = html;
+        }
+
+        function tampilkanListPengumumanAdmin() {
+            const container = document.getElementById('listPengumumanAdmin');
+            if (!container) return;
+            if (dataPengumuman.length === 0) {
+                container.innerHTML = '<div class="text-gray-500 text-center">Tidak ada pengumuman. Tambahkan dengan form di atas.</div>';
+                return;
+            }
+            let html = '<div class="space-y-2">';
+            dataPengumuman.forEach((item, index) => {
+                html += `
+                    <div class="flex justify-between items-center bg-black/60 p-3 rounded-sm border border-yellow-800/50">
+                        <span class="text-yellow-300 text-sm flex-1 mr-2">${escapeHtml(item.teks.substring(0, 80))}${item.teks.length > 80 ? '...' : ''}</span>
+                        <button onclick="hapusPengumuman(${index})" class="text-red-600 hover:text-red-400 text-xl"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function tambahPengumuman() {
+            const teks = document.getElementById('isiPengumumanBaru').value.trim();
+            if (teks === "") {
+                alert("Masukkan isi pengumuman!");
+                return;
+            }
+            const waktu = new Date().toLocaleString('id-ID');
+            dataPengumuman.push({ teks: teks, waktu: waktu });
+            simpanSemua();
+            document.getElementById('isiPengumumanBaru').value = "";
+        }
+
+        function hapusPengumuman(index) {
+            if (confirm("Hapus pengumuman ini?")) {
+                dataPengumuman.splice(index, 1);
+                simpanSemua();
+            }
+        }
+
+        function simpanData() {
+            const foto = gambarTerpilih;
+            const nama = document.getElementById('namaWar').value;
+            const tgl = document.getElementById('tanggalWar').value;
+            const info = document.getElementById('infoWar').value;
+            const server = document.getElementById('linkServer').value;
+            const waktuSimpan = new Date().toLocaleString('id-ID');
+            if(!nama || !tgl) { alert("⚠️ Nama dan Tanggal WAJIB diisi!"); return; }
+            dataJadwal.push({foto: foto || "", nama, tgl, info, server, waktuSimpan});
+            simpanSemua();
+            gambarTerpilih = "";
+            document.getElementById('fileFoto').value = "";
+            document.getElementById('previewFoto').classList.add('hidden');
+            document.getElementById('teksFile').innerText = "Klik di sini pilih foto dari HP/Laptop (opsional)";
+            document.getElementById('namaWar').value = "";
+            document.getElementById('tanggalWar').value = "";
+            document.getElementById('infoWar').value = "";
+            document.getElementById('linkServer').value = "";
+            alert("Jadwal berhasil disimpan!");
+        }
+
+        function bukaModal(judul, isi, linkServer) {
+            document.getElementById('modalTitle').innerText = judul;
+            document.getElementById('modalBody').innerText = isi;
+            if(linkServer && linkServer !== "") {
+                document.getElementById('linkServerArea').classList.remove('hidden');
+                document.getElementById('linkServerArea a').href = linkServer;
+            } else {
+                document.getElementById('linkServerArea').classList.add('hidden');
+            }
+            document.getElementById('modalView').classList.remove('hidden');
+        }
+        function tutupModal() {
+            document.getElementById('modalView').classList.add('hidden');
+        }
+
+        function mintaSandi() {
+            const masukan = prompt("🔒 KODE AKSES ADMIN:");
+            if(masukan === "VE676769"){
+                alert("✅ MASUK BERHASIL! Hanya kamu yang bisa edit.");
+                document.getElementById('admin').classList.remove('hidden');
+                tampilkanListPengumumanAdmin();
+                window.scrollTo({top: document.getElementById('admin').offsetTop, behavior: 'smooth'});
+            } else {
+                alert("❌ SALAH! GAK BISA MASUK!");
+            }
+        }
+
+        function escapeHtml(str) {
+            if(!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if(m === '&') return '&amp;';
+                if(m === '<') return '&lt;';
+                if(m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'dataPengumumanVE') {
+                dataPengumuman = JSON.parse(e.newValue) || [];
+                tampilkanPengumuman();
+                if (document.getElementById('admin') && !document.getElementById('admin').classList.contains('hidden')) {
+                    tampilkanListPengumumanAdmin();
+                }
+            }
+            if (e.key === 'dataJadwalVE') {
+                dataJadwal = JSON.parse(e.newValue) || [];
+                tampilkanJadwal();
+            }
+        });
+
+        tampilkanPengumuman();
+        tampilkanJadwal();
+
+        const canvas = document.createElement('canvas');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        canvas.classList.add('fixed','top-0','left-0','-z-10','opacity-20');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        let partikel = [];
+        class Biji {
+            constructor(){ this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.s=Math.random()*1.2;this.vx=(Math.random()-0.5)*0.2;this.vy=(Math.random()-0.5)*0.2;this.c=`rgba(0,119,255,${Math.random()*0.2})`;}
+            g(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width)this.vx*=-1;if(this.y<0||this.y>canvas.height)this.vy*=-1;}
+            d(){ctx.fillStyle=this.c;ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fill();}
+        }
+        for(let i=0;i<150;i++) partikel.push(new Biji());
+        function jalan(){ctx.clearRect(0,0,canvas.width,canvas.height);partikel.forEach(p=>{p.g();p.d();});requestAnimationFrame(jalan);}
+        jalan();
+    </script>
+</body>
+</html>
